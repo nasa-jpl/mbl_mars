@@ -1,0 +1,20 @@
+--- a/utils/data_load_utils.py
++++ b/utils/data_load_utils.py
+@@ -59,7 +59,7 @@
+             tile_path = img_path + f"_tile_{x}_{y}.png"
+             tile_rgb = Image.open(tile_path) # load the tile RGB image
+             tile_gray = tile_rgb.convert('L')   # Convert to gray
+-            final_image_gray.paste(tile_gray, (x * tile_width, (n_tiles_y - y - 1) * tile_height))
++            final_image_gray.paste(tile_gray, (x * overall_width // n_tiles_x, overall_height - (y + 1) * overall_height // n_tiles_y))
+ 
+     # Convert the final image to a NumPy array
+     final_image_gray_np = np.array(final_image_gray)
+@@ -239,7 +239,7 @@
+             tile_path = img_path + f"_tile_{x}_{y}.png"
+             tile_rgb = Image.open(tile_path) # load the tile RGB image
+             tile_gray = tile_rgb.convert('L')   # Convert to gray
+-            final_image_gray.paste(tile_gray, (x * tile_width, (n_tiles_y - y - 1) * tile_height))
++            final_image_gray.paste(tile_gray, (x * overall_width // n_tiles_x, overall_height - (y + 1) * overall_height // n_tiles_y))
+ 
+     # Convert the final image to a NumPy array
+     final_image_gray_np = np.array(final_image_gray)
